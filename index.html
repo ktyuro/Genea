@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Généalogie Kamblock · Ascendance de Paul Kamblock</title>
+<meta name="description" content="Ascendance de Paul Kamblock sur huit générations : branches Kamblock, Laouenan, Duboc et Perruche, de Morlaix, Brest, Rouen et Paris à Louviers. Arbre interactif, carte des migrations, actes d'archives.">
+<meta property="og:title" content="Généalogie Kamblock : 8 générations"><meta property="og:description" content="Arbre interactif, carte des migrations et actes d'archives de la famille Kamblock."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317213a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%23fff'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm archival register, precise, every person numbered (Sosa) and sourced
+   IDEA: a family register: one ledger, four branches each with its own ink
+   PICTURE: an explorable pedigree you climb generation by generation, then a map of France
+   COLOUR and TYPE: white paper, ink navy; branch inks teal / sea blue / seal red / ochre; Libre Caslon + Source Sans 3
+   LAYOUT: navigator first, four branches, map, numbers, register, documents */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11161f);--ink:light-dark(#17213a,#e8ecf4);--mut:light-dark(#5a6378,#9aa4b8);--line:light-dark(#d9dde6,#2a3344);--card:light-dark(#f6f7fa,#182030);
+--b4:light-dark(#21686c,#6cc4c8);--b5:light-dark(#1f4fa8,#86a9f0);--b6:light-dark(#b3261e,#ff8a80);--b7:light-dark(#9a6700,#e6b450);--b0:light-dark(#17213a,#e8ecf4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,5vw,48px)}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:19px}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.mast{background:#17213a;color:#fff}.mast h1{color:#fff}.mast .lede{color:#c9d1e3}.kick{margin:0 0 10px;font-size:14px;font-weight:600;color:#8fd0d3}
+.lede{max-width:70ch;color:var(--mut);margin:0 0 18px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:20px;border:1px solid var(--line);font-size:14px}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin:0 0 14px}
+/* navigator */
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.crumbs button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:18px;padding:6px 12px;min-height:36px;cursor:pointer}
+.ped{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:center}
+.col{display:flex;flex-direction:column;gap:10px;justify-content:space-around;height:100%}
+.pc{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--b0);border-radius:9px;padding:11px 13px;font-size:14.5px;line-height:1.4;text-align:left;font-family:inherit;color:var(--ink);width:100%}
+button.pc{cursor:pointer}button.pc:hover{border-color:var(--mut)}button.pc:focus-visible,.crumbs button:focus-visible{outline:3px solid var(--b4);outline-offset:2px}
+.pc b{display:block;font-size:15.5px}.pc .s{font-size:12.5px;color:var(--mut);font-weight:600}.pc small{display:block;color:var(--mut);font-size:13px;margin-top:3px}
+.pc.unk{opacity:.6;border-left-color:var(--line)}
+.pc.focus{font-size:15.5px;padding:16px}.pc.focus b{font-size:19px;font-family:"Libre Caslon Text",serif}
+@media(max-width:700px){.ped{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ped .c3{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}}
+.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.br{border-top:6px solid;border-radius:10px;background:var(--card);padding:16px}
+.br h3{margin-bottom:.3em}.br p{margin:.3em 0}
+.fig{position:relative;min-height:560px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.fig{min-height:460px}}
+ol.list{margin:0;padding-left:22px}ol.list li{margin-bottom:8px}
+.bars .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.2em;gap:10px;align-items:center;padding:5px 0;font-size:14.5px}
+.bars .tr{height:16px;background:var(--line);border-radius:4px;overflow:hidden;display:flex}.bars .tr i{display:block;height:100%}
+.bars .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}.kpi .big{font-family:"Libre Caslon Text",serif;font-size:clamp(28px,4vw,36px);line-height:1}.kpi span{color:var(--mut);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.tools input,.tools select{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.tools input{flex:1 1 240px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+a{color:var(--b4)}
+.note{font-size:14px;color:var(--mut)}
+.warn{border:1px solid var(--b6);border-radius:10px;padding:14px 16px;margin-top:14px}
+.ok{border:1px solid var(--b4);border-radius:10px;padding:14px 16px}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.doc{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--b4);border-radius:10px;padding:18px}
+.doc h3{margin-bottom:.2em}.doc .ref{font-size:13px;color:var(--mut);margin:0 0 10px}.doc ul{margin:8px 0;padding-left:20px}.doc li{margin-bottom:4px}
+.doc blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid var(--line);font-family:"Libre Caslon Text",serif;font-size:15px}
+.doc a.btn{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;margin-right:10px;font-weight:600}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}.bars .row{grid-template-columns:6.5em minmax(0,1fr) 4.6em}}
+@media(prefers-reduced-motion:no-preference){.pc.focus{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="mast"><div class="band wrap"><p class="kick">Généalogie familiale · 1731 – 1982</p>
+<h1>Paul Kamblock : 8 générations, deux Bretagnes, trois Normandies</h1>
+<p class="lede">Ascendance de Paul Antoine Julien Kamblock, né le 27 août 1982 à Louviers, jusqu'à la 8ᵉ génération, soit 7 générations au-dessus de lui. Les données proviennent de l'arbre Geneanet d'Éric Kamblock (ekamblock). Elles ont été recoupées avec le fichier des décès de l'INSEE, deux autres arbres publics et plusieurs actes originaux. Chaque ancêtre porte son numéro Sosa : le père d'un ancêtre n a le numéro 2n, sa mère 2n+1.</p>
+</div></header>
+<nav class="scroll"><a href="#explorer">Explorer l'arbre</a><a href="#branches">Les 4 branches</a><a href="#carte">Carte</a><a href="#chiffres">Chiffres</a><a href="#registre">Registre complet</a><a href="#actes">Actes retrouvés</a><a href="#verif">Vérifications</a><a href="#documents">Documents</a></nav>
+
+<section class="band" id="explorer"><div class="wrap">
+<h2>Remontez l'arbre</h2>
+<p class="note">Touchez un ancêtre pour monter d'une génération. Le fil d'Ariane permet de redescendre.</p>
+<div class="legend" id="leg"></div>
+<div class="crumbs" id="crumbs"></div>
+<div class="ped" id="ped"></div>
+</div></section>
+
+<section class="band" id="branches"><div class="wrap">
+<h2>Quatre branches, quatre histoires</h2>
+<div class="branches" id="brs"></div>
+</div></section>
+
+<section class="band" id="carte"><div class="wrap">
+<h2>D'où viennent les ancêtres</h2>
+<p class="lede">Chaque point est un lieu de naissance ou de décès d'un ancêtre, coloré selon la branche. Plus le point est gros, plus il y a d'événements. Les flèches montrent les grandes migrations.</p>
+<div class="two">
+<div class="fig"><svg id="map" role="img" aria-label="Carte de France des lieux de vie des ancêtres"></svg></div>
+<div><h3>Les grandes migrations</h3><ol class="list" id="moves"></ol>
+<p class="note">Hors carte : Henry Laouenan, canonnier, meurt en 1900 à l'hôpital colonial de Dakar, à 34 ans. René Paul Perruche meurt en 1980 à Saint-Julien-du-Verdon (Alpes-de-Haute-Provence).</p></div>
+</div>
+</div></section>
+
+<section class="band" id="chiffres"><div class="wrap">
+<h2>L'arbre en chiffres</h2>
+<div class="kpis" id="kpis"></div>
+<div class="two">
+<div><h3>Ancêtres identifiés par génération</h3><div class="bars" id="comp"></div></div>
+<div><h3>Naissances par département</h3><div class="bars" id="deps"></div></div>
+</div>
+<h3 style="margin-top:26px">Les métiers des ancêtres</h3>
+<div class="branches" id="jobs"></div>
+</div></section>
+
+<section class="band" id="registre"><div class="wrap">
+<h2>Registre complet</h2>
+<div class="tools"><input id="q" type="search" placeholder="Chercher un nom, un lieu, un métier" aria-label="Chercher"><select id="fb" aria-label="Branche"><option value="">Toutes les branches</option></select></div>
+<p class="note" id="cnt"></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Sosa</th><th>Nom</th><th>Naissance</th><th>Décès</th><th>Métier</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div></section>
+
+<section class="band" id="actes"><div class="wrap">
+<h2>Actes originaux retrouvés</h2>
+<p class="lede">Quatre documents d'archives consultés et transcrits. Chaque lien ouvre le scan original sur le site du service d'archives.</p>
+<div class="docs" id="found"></div>
+</div></section>
+
+<section class="band" id="verif"><div class="wrap">
+<h2>Vérifications et corrections</h2>
+<div class="ok"><b>Confirmé par le fichier des décès de l'INSEE :</b> Maurice Noël Paul Kamblock (1930–2003), Éléonore Nicol (1899–1986), Henriette Julienne Joséphine Pavie (1898–1979) et René Paul Perruche (1904–1980). Dates et lieux identiques à l'arbre. Maurice Oscar, Marguerite Deslandes, Marie Célestine et Alfred concordent aussi avec deux arbres indépendants (Bonnet, Perrot-Howarth).</div>
+<div class="warn" style="border-color:var(--line)"><b>Méthode.</b> Chaque ancêtre est numéroté selon le système Sosa. Les informations des générations 1 à 3 concernant des personnes vivantes ne sont pas publiées. Les fiches sans source originale citée restent à confirmer par l'acte correspondant.</div>
+<h3 style="margin-top:22px">Points restant à vérifier</h3>
+<ol class="list" id="fix"></ol>
+</div></section>
+
+<section class="band" id="documents"><div class="wrap">
+<h2>Actes officiels et photos</h2>
+<p class="lede">Aucune photo de famille n'est publique. Les actes déjà lus sont dans la section précédente. Tous les actes ci-dessous ont plus de 75 ans. Ils sont donc consultables librement, presque tous en ligne.</p>
+<table class="stack"><thead><tr><th>Branche</th><th>Actes clés</th><th>Où</th></tr></thead><tbody id="docs"></tbody></table>
+<p class="note" style="margin-top:14px">Photos : les fiches matricules militaires (Jean Gaston Laouenan, classe 1915 ; Maurice Duboc, classe 1909 ; Maurice Oscar, classe 1901) donnent le signalement physique : taille, cheveux, yeux. Pour des portraits, il faut chercher dans les papiers de famille et chez les cousins.</p>
+<h3 style="margin-top:22px">Sources</h3><ul class="note" id="src"></ul>
+</div></section>
+
+<footer class="band" style="border-top:1px solid var(--line)"><div class="wrap note">
+<p><b>Généalogie de la famille Kamblock</b> · Recherches mises à jour le 2 décembre 2026.</p>
+<p>Sources : arbre Geneanet d'Éric Kamblock ; Archives de Paris ; Archives du Finistère ; Grand Mémorial (ministère de la Culture) ; fichier des personnes décédées de l'INSEE. Les actes reproduits sont publics (plus de 75 ans). Pour toute correction ou tout complément, contactez l'auteur du site.</p>
+</div></footer>
+<script>
+{
+const BR={4:["Kamblock","Paris · Morlaix · Pays d'Auge"],5:["Laouenan","Brest · presqu'île de Crozon"],6:["Duboc","Rouen · Lisieux · Paris 20ᵉ"],7:["Perruche","Charenton · Jura"]};
+const L={paris:[48.86,2.35,"Paris",75],louviers:[49.22,1.17,"Louviers",27],mezidon:[49.07,-0.07,"Mézidon",14],canon:[49.09,-0.10,"Canon",14],caen:[49.18,-0.37,"Caen",14],lisieux:[49.15,0.23,"Lisieux",14],neuilly:[48.885,2.27,"Neuilly-sur-Seine",92],sprg:[48.84,-0.55,"Saint-Pierre-du-Regard",61],
+brest:[48.39,-4.49,"Brest",29],crozon:[48.25,-4.49,"Crozon",29],telgruc:[48.23,-4.35,"Telgruc-sur-Mer",29],camaret:[48.28,-4.60,"Camaret",29],lamartyre:[48.45,-4.16,"La Martyre",29],landeda:[48.59,-4.57,"Landéda",29],plouaret:[48.61,-3.47,"Plouaret",22],bohars:[48.43,-4.51,"Bohars",29],plouzane:[48.38,-4.62,"Plouzané",29],plabennec:[48.50,-4.43,"Plabennec",29],plouedern:[48.48,-4.23,"Plouédern",29],gouesnou:[48.45,-4.46,"Gouesnou",29],landerneau:[48.45,-4.25,"Landerneau",29],bourgblanc:[48.50,-4.50,"Bourg-Blanc",29],primelin:[48.03,-4.61,"Primelin",29],plourin:[48.53,-4.70,"Plourin",29],laroche:[48.47,-4.13,"La Roche-Maurice",29],laforest:[48.43,-4.32,"La Forest-Landerneau",29],bodilis:[48.53,-4.11,"Bodilis",29],guillers:[48.43,-4.56,"Guilers",29],morlaix:[48.58,-3.83,"Morlaix",29],carhaix:[48.28,-3.57,"Carhaix",29],cleden:[48.24,-3.67,"Cléden-Poher",29],dakar:[null,null,"Dakar (Sénégal)","SN"],
+rouen:[49.44,1.10,"Rouen",76],pquev:[49.42,1.06,"Le Petit-Quevilly",76],motteville:[49.63,0.85,"Motteville",76],deville:[49.47,1.05,"Déville-lès-Rouen",76],canteleu:[49.44,1.03,"Canteleu",76],treforet:[49.65,1.55,"Tréforêt-Beaubec",76],beaubec:[49.65,1.56,"Beaubec-la-Ville",76],elbeufbray:[49.62,1.66,"Elbeuf-en-Bray",76],ronchois:[49.72,1.62,"Ronchois",76],henouville:[49.48,0.95,"Hénouville",76],boscherville:[49.44,0.96,"Saint-Martin-de-Boscherville",76],barentin:[49.55,0.95,"Barentin",76],pavilly:[49.57,0.96,"Pavilly",76],dreux:[48.74,1.37,"Dreux",28],stcalais:[48.48,-0.23,"Saint-Calais-du-Désert",53],
+charenton:[48.82,2.41,"Charenton-le-Pont",94],stmaurice:[48.82,2.43,"Saint-Maurice",94],lons:[46.67,5.55,"Lons-le-Saunier",39],fay:[47.93,2.14,"Fay-aux-Loges",45],stjulien:[43.92,6.55,"Saint-Julien-du-Verdon",4],montreuil:[48.86,2.44,"Montreuil",93],
+selle:[48.70,-0.49,"La Selle-la-Forge",61],messei:[48.71,-0.54,"Messei",61],chapelle:[48.71,-0.58,"La Chapelle-au-Moine",61],flers:[48.75,-0.57,"Flers",61],ferriere:[48.66,-0.52,"La Ferrière-aux-Étangs",61],coulonche:[48.63,-0.45,"La Coulonche",61],ige:[48.32,0.51,"Igé",61],stcome:[48.27,0.46,"Saint-Cosme-en-Vairais",72],stpierreormes:[48.30,0.43,"Saint-Pierre-des-Ormes",72],contres:[48.29,0.40,"Contres (Sarthe)",72],stfulgent:[48.31,0.45,"Saint-Fulgent-des-Ormes",61],mauves:[48.45,0.62,"Mauves-sur-Huisne",61],eperrais:[48.43,0.53,"Eperrais",61],bellemem:[48.37,0.56,"Saint-Martin-du-Vieux-Bellême",61],marly:[48.87,2.09,"Marly-le-Roi",78],
+courcelles:[48.94,5.23,"Courcelles-sur-Aire",55],chatillon92:[48.80,2.29,"Châtillon",92],clamart:[48.80,2.27,"Clamart",92],liernais:[47.21,4.28,"Liernais",21],avallon:[47.49,3.91,"Avallon",89]};
+// [sosa, nom, naissance, lieu, décès, lieu, métier]
+const D=[
+[1,"Paul Antoine Julien KAMBLOCK","27/08/1982","louviers","","",""],[2,"Éric Noël Jean KAMBLOCK","","","","",""],[3,"Catherine Élisabeth DUBOC","","","","",""],
+[4,"Maurice Noël Paul KAMBLOCK","14/05/1930","mezidon","03/10/2003","paris",""],[5,"Janine Anne Marie LAOUENAN","","","","",""],[6,"Jean Raymond Julien DUBOC","","","","",""],[7,"Jeannine Simone PERRUCHE","","","","",""],
+[8,"Maurice Oscar KAMBLOCK","27/01/1881","paris","26/07/1949","caen","chemisier (1901), horloger, garde champêtre, bijoutier"],[9,"Marguerite Emilia Marie DESLANDES","18/07/1892","sprg","24/09/1966","lisieux","commerçante en bonneterie"],[10,"Jean Gaston LAOUENAN","15/06/1895","brest","10/06/1970","brest","sous-officier de la Marine nationale, puis comptable"],[11,"Éléonore NICOL","06/10/1899","brest","04/05/1986","brest",""],[12,"Maurice Ferdinand Julien DUBOC","12/12/1889","rouen","20/12/1968","paris",""],[13,"Henriette Julienne Joséphine PAVIE","20/03/1898","lisieux","18/08/1979","paris","employée de commerce"],[14,"René Paul PERRUCHE","12/10/1904","charenton","24/04/1980","stjulien","gardien de la paix, puis commerçant"],[15,"Marie Antoinette MONA","05/05/1902","charenton","","","vendeuse"],
+[17,"Marie Célestine KAMBLOCH","16/01/1861","paris","04/05/1911","paris","employée de commerce (1881), modiste, couturière"],[18,"Eugène Louis Constant DESLANDES","20/12/1861","selle","09/04/1903","mezidon","employé des chemins de fer"],[19,"Alice Clémence SERGENT","08/10/1867","ige","08/07/1910","canon","domestique"],[20,"Henry LAOUENAN","10/05/1866","brest","19/07/1900","dakar","canonnier"],[21,"Jeanne Marie MAREC","24/03/1868","brest","07/09/1950","brest","institutrice"],[22,"François Yves NICOL","03/06/1862","brest","","","forgeron au port"],[23,"Marie-Françoise NEDELEC","24/03/1865","plouedern","16/10/1947","montreuil",""],[24,"Avit Ferdinand Achille DUBOC","22/12/1856","motteville","","","boulanger puis limonadier à Rouen"],[25,"Jeanne PAINBOUEN","03/09/1866","pquev","","",""],[26,"François Joseph Hildevert PAVIE","24/03/1863","dreux","av. 1914","","cordonnier à Lisieux"],[27,"Mathilde Florestine LE TOURNEUR","16/08/1863","lisieux","25/03/1953","paris","journaliste (1917)"],[28,"Joseph Édouard PERRUCHE","","","","","employé de distillerie (Cusenier)"],[29,"Anna Louise PETITJEANNIN","","","","","couturière"],[30,"Aloys MONA","","","","","employé"],[31,"Marie Joséphine LALLEMAND","02/08/1878","lons","05/08/1968","fay","ménagère puis concierge"],
+[34,"Alfred Louis Adolphe KAMBLOCH","11/04/1838","paris","02/03/1887","paris","bijoutier"],[35,"Marie GENOTTE","10/07/1841","liernais","01/08/1866","paris","domestique puis bijoutière"],[36,"Victor DESLANDES","18/05/1828","messei","09/02/1906","marly","tisserand puis cordonnier"],[37,"(Anne) Julie Françoise BOUQUEREL","29/12/1825","ferriere","05/07/1865","selle","ménagère"],[38,"Clément Marin Jacques SERGENT","21/09/1838","stcome","18/03/1894","ige","charpentier"],[39,"Justine Françoise PICHON","28/07/1843","ige","01/06/1893","ige","gantière"],[40,"François Marie LAOUENAN","06/01/1835","crozon","20/12/1887","brest","cultivateur"],[41,"Jeanne Louise LAGADEC","25/08/1839","crozon","06/06/1919","brest","cultivatrice"],[42,"Jean MAREC","03/07/1841","landeda","02/10/1896","brest","plâtrier"],[43,"Marie Félicité Louise PIERRE","26/07/1844","brest","ap. 1891","","ouvrière"],[44,"Jean Louis NICOL","11/06/1826","bohars","25/05/1888","brest","charpentier, retraité de la marine"],[45,"Marie Anne SIMON","26/10/1833","plabennec","17/10/1899","brest","cultivatrice"],[46,"Jean Marie NEDELEC","07/06/1824","brest","06/04/1882","landerneau","tailleur de pierres"],[47,"Marie Anne LORIANT","20/05/1831","landerneau","13/02/1910","landerneau","domestique"],[48,"Louis Avit DUBOC","","","","",""],[49,"Célina Alexandrine GUILBERT","","","","",""],[50,"Constant Eugène PAINBOUEN","30/12/1835","rouen","15/05/1881","pquev","blanchisseur"],[51,"Amandine Victorine VARIN","12/02/1844","rouen","","","blanchisseuse"],[52,"Alexandre Hildevert PAVIE","1832","","","","cordonnier bottier"],[53,"Augustine Mélanie HERIPEL","1841","","","",""],[54,"Joseph LE TOURNEUR","","","","","employé au chemin de fer"],[55,"Désirée Anne TULARD","","stcalais","27/04/1887","lisieux","ourdisseuse"],[62,"Jean Pierre LALLEMAND","1842","lons","","","serrurier"],[63,"Claudine SARRAZIN","1849","lons","","",""],
+[68,"André Célestin KAMBLOCH","28/09/1812","morlaix","21/02/1891","paris","ébéniste"],[69,"Angélique PETIT","05/09/1818","chatillon92","24/12/1845","paris","ouvrière en dentelles"],[70,"Pierre GENOTTE (fils)","13/02/1810","liernais","ap. 1888","","sabotier"],[71,"Jeanne LÉPÉE","17/11/1811","liernais","06/09/1856","liernais","blanchisseuse"],[72,"François DESLANDES","28/02/1795","chapelle","25/04/1862","messei",""],[73,"Marie Anne HELIX","29/06/1795","messei","02/07/1874","messei","fileuse"],[74,"Louis ou François BOUQUEREL","14/10/1800","ferriere","22/04/1881","messei","cultivateur propriétaire"],[75,"Anne Jeanne DUFRESNE","07/07/1799","ferriere","03/09/1888","messei",""],[76,"Michel SERGENT","17/09/1812","stcome","23/02/1883","ige","domestique, journalier, maçon"],[77,"Jacquine Louise HOUIS","09/09/1803","contres","","","domestique puis cultivatrice"],[78,"Marin Louis François PICHON","12/11/1797","ige","18/11/1846","ige","cultivateur propriétaire"],[79,"Marie Françoise GOUPIL","06/11/1803","eperrais","07/07/1884","ige","cultivatrice"],[80,"Bernard LAOUENAN","15/03/1793","crozon","08/09/1852","crozon","cultivateur"],[81,"Marie Jeanne BOUGUYON","28/03/1798","telgruc","31/10/1878","crozon","cultivatrice"],[82,"François LAGADEC","25/01/1805","lamartyre","ap. 1846","","cultivateur-boulanger"],[83,"Flore Henriette MOUSTER","18/12/1805","camaret","","","cultivatrice"],[84,"Guillaume MAREC","10/06/1807","landeda","21/08/1862","brest","cultivateur puis mineur"],[85,"Marguerite GALLIOU","08/04/1815","landeda","05/05/1845","landeda","ménagère"],[86,"Yves Marie PIERRE","10/02/1820","brest","06/08/1893","brest","perceur au port"],[87,"Marie Pauline OMNÈS","17/06/1820","brest","26/02/1872","brest",""],[88,"Jean NICOL","16/01/1795","brest","20/06/1857","brest","chaloupier au port"],[89,"Marguerite PLOUZANÉ","20/03/1795","brest","22/06/1850","brest","cultivatrice"],[90,"Jacques SIMON","21/06/1795","plabennec","22/01/1867","plabennec","cultivateur"],[91,"Marie Louise QUENTEL","13/03/1812","gouesnou","30/11/1858","plabennec","cultivatrice"],[92,"Yves NEDELEC","25/12/1774","plouzane","av. 1857","","jardinier"],[93,"Marie Jeanne LE DALL","14/08/1781","brest","av. 1857","","blanchisseuse"],[94,"Guillaume LORIANT","17/06/1804","plouedern","ap. 1857","","cabaretier"],[95,"Anne Perrine KERVERN","12/08/1805","plouedern","ap. 1844","","cultivatrice"],[100,"Pierre Antoine PAINBOUEN","23/12/1799","treforet","","","jardinier puis blanchisseur"],[101,"Adèle TRIBOUT","1797","canteleu","26/08/1836","rouen","blanchisseuse"],[102,"Charles Armand VARIN","18/05/1820","boscherville","","","maçon puis blanchisseur"],[103,"Victorine Thalésie MALLET","05/01/1825","deville","","","blanchisseuse"],[110,"François TULARD","","","","",""],[111,"Marie DELOGÉ","","","","",""],
+[136,"Yves Marie KERAMBLOC'H","11/02/1790","morlaix","25/01/1850","paris","menuisier à Morlaix"],[137,"Marie Anne Eulalie GUISE","12/02/1788","carhaix","06/09/1824","cleden",""],[138,"François PETIT","01/08/1794","courcelles","ap. 1835","","cordonnier à Paris"],[139,"Marie Madeleine Geneviève GOGUE","15/02/1797","clamart","25/09/1835","paris",""],[140,"Pierre Antoine GENOTTE","17/04/1768","liernais","23/10/1817","liernais","manouvrier"],[141,"Madeleine ROUSSEAU","24/08/1780","liernais","15/05/1836","avallon",""],[142,"Thomas LÉPÉE","11/11/1781","liernais","03/12/1864","liernais","rentier"],[143,"Françoise PERNOT","07/11/1781","liernais","12/03/1860","liernais","rentière"],[144,"Pierre DESLANDES","04/03/1765","chapelle","08/02/1832","chapelle","journalier"],[145,"Marguerite BERTRAND","12/10/1759","chapelle","16/02/1815","chapelle",""],[146,"Pierre Jean HELIX","24/03/1743","messei","25/08/1822","messei","marchand"],[147,"Marie JEHAN","30/10/1755","flers","27/09/1830","messei",""],[148,"Jean BOUQUEREL","26/08/1757","ferriere","04/07/1847","messei","laboureur"],[149,"Jeanne THOMMERET","28/08/1765","ferriere","19/07/1843","messei",""],[150,"Jean Jacques François DUFRESNE","20/07/1770","ferriere","27/12/1855","ferriere","laboureur puis propriétaire"],[151,"Anne RENAULT","12/10/1773","coulonche","11/01/1842","ferriere",""],[153,"Marie SERGENT","v. 1779","stpierreormes","28/12/1850","ige","fileuse"],[154,"Jean Louis HOUIS","27/10/1760","ige","14/03/1833","contres","journalier, cultivateur"],[155,"Renée RUFFRÉ","26/08/1764","stfulgent","20/03/1839","contres","fileuse"],[156,"Jean Julien PICHON","19/04/1768","ige","20/01/1834","","tailleur, bordager"],[157,"Julienne Louise LEMAIRE","27/01/1770","ige","10/04/1837","ige","journalière"],[158,"Louis François GOUPIL","02/09/1762","mauves","06/01/1835","bellemem","cultivateur"],[159,"Marie Françoise DESVAUX","1770","","02/01/1851","ige","fileuse"],[160,"Jean LAOUENAN","30/06/1753","crozon","19/03/1805","crozon","cultivateur"],[161,"Marie Anne LEROY","22/03/1755","crozon","30/11/1833","crozon",""],[162,"Vincent BOUGUYON","1745","primelin","06/09/1806","telgruc",""],[163,"Marie Anne LAGADEC","av. 1770","","23/01/1826","telgruc",""],[164,"François LAGADEC","20/12/1774","lamartyre","10/08/1817","lamartyre",""],[165,"Louise LE BLOC'H","1767–1775","laroche","ap. 1836","",""],[166,"Mathieu Marie MOUSTER","31/05/1776","camaret","27/12/1811","crozon","boulanger"],[167,"Marie Guillemette STABLO","20/12/1781","crozon","18/09/1846","crozon",""],[168,"Jean Marie MAREC","16/11/1778","landeda","03/06/1855","landeda","cultivateur"],[169,"Marie Anne PIQUART","27/05/1790","landeda","24/03/1821","landeda","cultivatrice"],[170,"Jean Marie GALLIOU","30/01/1767","landeda","11/04/1822","landeda","cultivateur"],[171,"Marie Anne LE GENDRE","06/09/1781","landeda","11/02/1832","landeda","cultivatrice"],[172,"Gilles PIERRE","16/02/1794","plouaret","20/08/1831","brest","tailleur de pierres"],[173,"Isabelle FAVÉ","23/01/1799","brest","06/11/1882","brest","revendeuse"],[174,"Pierre OMNÈS","02/05/1790","bohars","09/02/1847","brest","perceur au port"],[175,"Marie Anne NEDELEC","11/03/1784","plouzane","09/01/1848","brest",""],[176,"Gabriel Marie NICOL","24/03/1767","brest","14/06/1815","brest","cultivateur"],[177,"Marie-Laurence LE GALL","v. 1773","bourgblanc","20/05/1833","brest",""],[178,"Claude PLOUZANÉ","v. 1759","guillers","22/07/1823","brest","serrurier au port"],[179,"Gabrielle MARC","v. 1759","brest","25/06/1829","brest",""],[180,"Jean Yves SIMON","24/06/1762","plouedern","27/03/1835","plabennec","cultivateur"],[181,"Jeanne Louise GOURIOU","v. 1765","plabennec","11/02/1835","plabennec","cultivatrice"],[182,"Pierre QUENTEL","19/08/1779","gouesnou","26/07/1829","gouesnou","cultivateur"],[183,"Marie Anne THÉPAULT","08/05/1774","plourin","ap. 1830","","cultivatrice"],[184,"Armel Noël NEDELEC","02/12/1731","plouzane","23/11/1782","plouzane",""],[185,"Marie Françoise LE HIR","27/02/1738","plouzane","ap. 1783","",""],[186,"Jacques LE DALL","23/12/1753","brest","16/02/1791","brest",""],[187,"Marie Anne LETOULLEC","22/02/1752","brest","05/07/1799","brest",""],[188,"Jean LORIANT","26/06/1778","plouedern","29/12/1829","plouedern","cultivateur"],[189,"Marie Yvonne Louise L'HERROU","12/11/1783","laforest","ap. 1829","",""],[190,"Yves KERVERN","v. 1768","bodilis","31/12/1808","plouedern","cultivateur"],[191,"Françoise CHAPALEN","25/02/1763","plouedern","ap. 1826","",""],[200,"Pierre Philippe PAINBOUEN","1749","elbeufbray","30/01/1814","beaubec",""],[201,"Marguerite BEAURAIN","1768","ronchois","01/08/1808","beaubec",""],[202,"Jacques TRIBOUT","","","08/08/1820","pquev","curandier (blanchisseur de toiles)"],[203,"Marie Madeleine NOYON","","canteleu","","","blanchisseuse"],[204,"Louis Jean-Baptiste Firmin VARIN","25/09/1789","henouville","","","jardinier"],[205,"Olive MAUGER","07/06/1793","boscherville","","","jardinière"],[206,"Nicolas Michel MALLET","19/06/1784","barentin","","","fileur puis blanchisseur"],[207,"Marie Victoire Éléonore BLONDEL","19/03/1787","pavilly","","","blanchisseuse"]
+];
+const P={};D.forEach(r=>P[r[0]]={s:r[0],n:r[1],b:r[2],bp:r[3],d:r[4],dp:r[5],j:r[6]});
+const gen=s=>Math.floor(Math.log2(s))+1;
+const br=s=>{const g=gen(s);return g<3?0:s>>(g-3)};
+const col=s=>`var(--b${br(s)})`;
+const pl=k=>k&&L[k]?L[k][2]:'';
+const life=p=>{const a=p.b?`° ${p.b}${p.bp?' '+pl(p.bp):''}`:'',b=p.d?`† ${p.d}${p.dp?' '+pl(p.dp):''}`:'';return [a,b].filter(Boolean).join(' · ')};
+document.getElementById('leg').innerHTML=[4,5,6,7].map(k=>`<span><i class="dot" style="background:var(--b${k})"></i>${BR[k][0]}</span>`).join('');
+
+/* navigator */
+let path=[1];
+const card=(s,cls='')=>{const p=P[s];if(!p)return `<div class="pc unk"><span class="s">n° ${s}</span><b>${s===16?'Père non déclaré':'Inconnu'}</b><small>${s===16?'Maurice Oscar porte le nom de sa mère':'Pas encore identifié'}</small></div>`;
+ const can=P[2*s]||P[2*s+1];const tag=can&&cls!=='focus'?'button':'div';
+ return `<${tag} class="pc ${cls}" style="border-left-color:${col(s)}" ${tag==='button'?`data-s="${s}" aria-label="Monter vers ${p.n}"`:''}><span class="s">n° ${s} · gén. ${gen(s)}</span><b>${p.n}</b>${life(p)}${p.j?`<small>${p.j}</small>`:''}</${tag}>`};
+const render=()=>{const f=path[path.length-1];
+ document.getElementById('crumbs').innerHTML=path.map((s,i)=>`<button data-i="${i}">${(P[s].n.match(/[A-ZÀ-Ý'’-]{2,}(?: [A-ZÀ-Ý'’-]{2,})*/)||[P[s].n])[0]}${i?'':' (Paul)'}</button>`).join(' › ');
+ document.getElementById('ped').innerHTML=`<div class="col">${card(f,'focus')}</div><div class="col">${card(2*f)}${card(2*f+1)}</div><div class="col c3">${[4*f,4*f+1,4*f+2,4*f+3].map(x=>card(x)).join('')}</div>`};
+document.getElementById('ped').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const s=+b.dataset.s,f=path[path.length-1];
+ if(s===2*f||s===2*f+1)path.push(s);else path.push(s>>1,s);render()});
+document.getElementById('crumbs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;path=path.slice(0,+b.dataset.i+1);render()});
+render();
+
+/* branches */
+const BT={4:"Le nom vient du breton <b>Keramblo'ch</b> : Yves Marie, menuisier à Morlaix (né en 1790), meurt à Paris en 1850. Son fils André Célestin y devient ébéniste, Alfred bijoutier, Maurice Oscar horloger. Quatre générations d'artisans du bois et du métal. Maurice Oscar part ensuite dans le Pays d'Auge, où son beau-père Deslandes, cheminot, était mort à Mézidon. Côté Deslandes, la lignée vient du bocage ornais autour de Messei et du Perche (Igé).",
+5:"Une lignée entièrement finistérienne. Paysans de la presqu'île de Crozon et de Landéda, puis gens du port de Brest : chaloupier, perceur, forgeron, serrurier au port. Henry, canonnier, meurt à Dakar en 1900. Jean Gaston est sous-officier de marine. Sa mère Jeanne Marie Marec est institutrice.",
+6:"Le pays de Caux et les blanchisseries de la vallée du Cailly (Déville, Petit-Quevilly). Avit Duboc, boulanger puis limonadier à Rouen. Son fils Maurice se marie à Lisieux en 1917 et finit à Paris 20ᵉ. Côté Pavie : cordonniers de Dreux, ourdisseuse et cheminot de Lisieux.",
+7:"La branche la moins documentée. Gardien de la paix et vendeuse à Charenton en 1926. Une ascendance Lallemand venue de Lons-le-Saunier dans le Jura : un serrurier. Les générations 6 à 8 sont presque vides : c'est la prochaine branche à creuser."};
+const cntBr=k=>D.filter(r=>br(r[0])===k).length;
+document.getElementById('brs').innerHTML=[4,5,6,7].map(k=>`<div class="br" style="border-top-color:var(--b${k})"><h3>${BR[k][0]}</h3><p class="note">${BR[k][1]} · ${cntBr(k)} ancêtres</p><p>${BT[k]}</p></div>`).join('');
+
+/* map */
+const FR=[[-4.8,48.4],[-4.2,48.7],[-3,48.85],[-1.6,48.65],[-1.9,49.7],[-1.25,49.7],[-1.1,49.4],[0.1,49.5],[0.2,49.7],[1.5,50.1],[1.6,50.9],[2.55,51.08],[4.2,49.95],[4.85,50.15],[5.8,49.55],[8.2,49.0],[7.6,47.6],[6.0,46.3],[7.0,45.9],[6.7,45.1],[7.6,44.15],[7.4,43.75],[6.2,43.1],[4.0,43.5],[3.1,43.1],[3.0,42.45],[1.7,42.5],[-0.3,42.85],[-1.8,43.4],[-1.25,44.6],[-1.2,46.2],[-2.2,47.1],[-2.6,47.5],[-4.4,47.8],[-4.7,48.1]];
+const M=[["morlaix","paris",4,"Yves Marie Keramblo'ch, de Morlaix à Paris (avant 1836)"],["liernais","paris",4,"Marie Genotte quitte le Morvan pour Paris, domestique puis bijoutière (vers 1860)"],["messei","mezidon",4,"Les Deslandes, cheminots, de l'Orne au Pays d'Auge (fin XIXᵉ)"],["paris","mezidon",4,"Maurice Oscar s'installe à Mézidon (vers 1910–1920)"],["crozon","brest",5,"Les Laouenan quittent la presqu'île de Crozon pour Brest (vers 1860)"],["brest","paris",5,"Janine Laouenan, de Brest à Paris (XXᵉ siècle)"],["motteville","rouen",6,"Les Duboc, du pays de Caux à Rouen (1880)"],["rouen","paris",6,"Maurice Duboc, de Rouen à Paris 20ᵉ"],["lisieux","paris",6,"Les Pavie, de Lisieux à Paris 20ᵉ"],["lons","charenton",7,"Marie Joséphine Lallemand, du Jura à Charenton"],["paris","louviers",0,"Naissance de Paul à Louviers (1982)"]];
+const ev={};D.forEach(r=>{[[r[3],r[0]],[r[5],r[0]]].forEach(([k,s])=>{if(k&&L[k]&&L[k][0]!=null){ev[k]=ev[k]||{n:0,b:{}};ev[k].n++;const b=br(s);ev[k].b[b]=(ev[k].b[b]||0)+1}})});
+const svg=document.getElementById('map');
+const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight,sm=W<520;
+ const lo0=-5.7,lo1=6.3,la0=46.2,la1=50.4,k=Math.cos(47*Math.PI/180);
+ const sc=Math.min((W-20)/((lo1-lo0)*k),(H-20)/(la1-la0)),ox=(W-(lo1-lo0)*k*sc)/2,oy=(H-(la1-la0)*sc)/2;
+ const X=l=>ox+(l-lo0)*k*sc,Y=a=>oy+(la1-a)*sc;
+ let o=`<defs>${[0,4,5,6,7].map(b=>`<marker id="m${b}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--b${b})"/></marker>`).join('')}</defs>`;
+ o+=`<path d="${FR.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join('')}Z" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>`;
+ M.forEach(([a,b,c],i)=>{const x1=X(L[a][1]),y1=Y(L[a][0]),x2=X(L[b][1]),y2=Y(L[b][0]),mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,q=.2*(i%2?1:-1);
+  o+=`<path d="M${x1},${y1} Q${mx-dy*q},${my+dx*q} ${x2},${y2}" fill="none" stroke="var(--b${c})" stroke-width="2" opacity=".8" marker-end="url(#m${c})"/>`});
+ Object.entries(ev).forEach(([k,v])=>{if(L[k][0]<la0)return;const x=X(L[k][1]),y=Y(L[k][0]);const main=Object.entries(v.b).sort((a,b)=>b[1]-a[1])[0][0];
+  o+=`<circle cx="${x}" cy="${y}" r="${(2.5+Math.sqrt(v.n)*2).toFixed(1)}" fill="var(--b${main})" fill-opacity=".75" stroke="var(--card)" stroke-width="1"><title>${L[k][2]} : ${v.n} événement(s)</title></circle>`});
+ const lab=sm?["paris","brest","rouen","morlaix","liernais","lons","louviers","mezidon","crozon"]:["paris","brest","rouen","morlaix","liernais","lons","louviers","mezidon","crozon","lisieux","messei","ige","landeda","dreux","stjulien","courcelles","motteville"];
+ const off={paris:[8,-6],brest:[-6,-8,'end'],crozon:[-6,12,'end'],landeda:[-4,-8,'end'],morlaix:[0,-9,'middle'],rouen:[8,-4],louviers:[8,12],mezidon:[-6,14,'end'],lisieux:[6,-6],messei:[-6,4,'end'],ige:[8,10],motteville:[-6,-6,'end'],lons:[-9,4,'end'],courcelles:[-8,-7,'end'],liernais:[-9,4,'end']};
+ lab.forEach(k=>{const x=X(L[k][1]),y=Y(L[k][0]),f=off[k]||[8,4];o+=`<text x="${x+f[0]}" y="${y+f[1]}" text-anchor="${f[2]||'start'}" font-size="${sm?11:12.5}" fill="var(--ink)" paint-order="stroke" stroke="var(--card)" stroke-width="4">${L[k][2]}</text>`});
+ svg.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+document.getElementById('moves').innerHTML=M.map(m=>`<li><i class="dot" style="background:var(--b${m[2]})"></i>${m[3]}</li>`).join('');
+
+/* numbers */
+const byG={};D.forEach(r=>{const g=gen(r[0]);byG[g]=(byG[g]||0)+1});
+const tot=D.length-1;
+const yrs=D.map(r=>{const m=(r[2]||'').match(/(\d{4})/);return m?+m[1]:null}).filter(Boolean);
+const ages=D.map(r=>{const a=(r[2].match(/^(\d\d)\/(\d\d)\/(\d{4})$/)),b=(r[4].match(/^(\d\d)\/(\d\d)\/(\d{4})$/));if(!a||!b)return null;return (new Date(b[3],b[2]-1,b[1])-new Date(a[3],a[2]-1,a[1]))/3.15576e10}).filter(x=>x!=null);
+const avg=ages.reduce((a,b)=>a+b,0)/ages.length;
+const old=D.reduce((m,r)=>{const y=(r[2].match(/(\d{4})/)||[])[1];return y&&(!m||+y<m.y)?{y:+y,n:r[1]}:m},null);
+document.getElementById('kpis').innerHTML=[[tot,"ancêtres identifiés (sur 254 possibles)"],[Math.min(...yrs),`naissance la plus ancienne : ${old.n}`],[Math.round(avg)+" ans","âge moyen au décès ("+ages.length+" ancêtres datés)"],[Object.keys(ev).length,"communes de vie"]].map(k=>`<div class="kpi"><div class="big">${k[0]}</div><span>${k[1]}</span></div>`).join('');
+document.getElementById('comp').innerHTML=[2,3,4,5,6,7,8].map(g=>{const n=byG[g]||0,m=2**(g-1);return `<div class="row"><span>Gén. ${g} <span class="note">(${g-1} au-dessus)</span></span><span class="tr"><i style="width:${n/m*100}%;background:var(--b4)"></i></span><span class="n">${n} / ${m}</span></div>`}).join('');
+const dep={};D.forEach(r=>{if(r[3]&&L[r[3]]){const d=L[r[3]][3];dep[d]=dep[d]||{};const b=br(r[0]);dep[d][b]=(dep[d][b]||0)+1}});
+const DN={29:"Finistère",61:"Orne",76:"Seine-Maritime",75:"Paris",21:"Côte-d'Or",14:"Calvados",72:"Sarthe",94:"Val-de-Marne",39:"Jura",28:"Eure-et-Loir",22:"Côtes-d'Armor",92:"Hauts-de-Seine",55:"Meuse",27:"Eure",53:"Mayenne"};
+const dl=Object.entries(dep).map(([d,o])=>[d,o,Object.values(o).reduce((a,b)=>a+b,0)]).sort((a,b)=>b[2]-a[2]),mx=dl[0][2];
+document.getElementById('deps').innerHTML=dl.map(([d,o,n])=>`<div class="row"><span>${DN[d]||d}</span><span class="tr">${Object.entries(o).map(([b,v])=>`<i style="width:${v/mx*100}%;background:var(--b${b})" title="${BR[b]?BR[b][0]:'Paul'}"></i>`).join('')}</span><span class="n">${n}</span></div>`).join('');
+const J=[["La terre","cultivateurs, laboureurs, journaliers, bordager, fileuses",/cultiv|labour|journal|bordag|fileu|manouvr/],["Le port et la mer","chaloupier, perceur, forgeron, serrurier au port, canonnier, marine nationale",/port|canonn|marine/],["Le métal et le bois","menuisier, ébéniste, bijoutiers, horloger, charpentiers, serrurier, sabotier, plâtrier, tailleurs de pierres",/menuis|ébén|bijout|horlog|charpent|serrur|sabot|plâtr|tailleur de p|maçon/],["Le linge et le vêtement","blanchisseuses, couturières, modiste, gantière, ourdisseuse, bonneterie, cordonniers",/blanch|coutur|modist|gant|ourdiss|bonnet|cordonn|curandier|dentell|tisser/],["Commerce et services","boulanger, limonadier, cabaretier, marchand, revendeuse, vendeuse, employés",/boulang|limonad|cabaret|marchand|revend|vendeu|employ|commer/],["Fonctions publiques","institutrice, gardien de la paix, garde champêtre, cheminots",/institut|gardien|garde|chemin/]];
+document.getElementById('jobs').innerHTML=J.map(([t,d,re])=>`<div class="br" style="border-top-color:var(--line)"><h3>${t}</h3><p class="kpi" style="border:0;padding:0;background:none"><span class="big" style="font-size:28px">${D.filter(r=>re.test(r[6])).length}</span> ancêtres</p><p class="note">${d}</p></div>`).join('');
+
+/* register */
+const sel=document.getElementById('fb');sel.innerHTML+= [4,5,6,7].map(k=>`<option value="${k}">${BR[k][0]}</option>`).join('');
+const tb=document.getElementById('tb'),q=document.getElementById('q');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const fill=()=>{const t=norm(q.value),b=sel.value;const rows=D.filter(r=>(!b||br(r[0])==b)&&(!t||norm([r[1],pl(r[3]),pl(r[5]),r[6]].join(' ')).includes(t)));
+ tb.innerHTML=rows.map(r=>`<tr><td class="num"><i class="dot" style="background:${col(r[0])}"></i>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}${r[3]?' · '+pl(r[3]):''}</td><td>${r[4]}${r[5]?' · '+pl(r[5]):''}</td><td>${r[6]}</td></tr>`).join('');
+ document.getElementById('cnt').textContent=rows.length+' ancêtre(s) affiché(s)'};
+q.addEventListener('input',fill);sel.addEventListener('change',fill);fill();
+
+
+const FD=[
+{t:"Acte de naissance de Maurice Oscar",r:"Archives de Paris, 1er arrondissement, naissances 1881, cote V4E 2570, acte n° 110 (vue 20/31)",c:4,
+q:"L'an mil huit cent quatre-vingt-un, le vingt-huit janvier… Acte de naissance de Maurice, Oscar, du sexe masculin, né le vingt-sept janvier courant, à midi, rue Saint-Honoré 45, fils de Marie Kamblock, âgée de vingt-un ans, employée de commerce, demeurant à Paris, rue de la Cossonnerie 14, et de père non dénommé.",
+l:["Il naît chez la sage-femme, Marie Olympe Gaucher, femme Cousin, 45 rue Saint-Honoré, qui déclare l'enfant.","Témoins : Louis Parfait Thibaut, couvreur, et Philippe Winninger, journalier.","En marge : ses deux mariages, à Paris 20ᵉ le 24 septembre 1904 avec Georgette Saulnier, puis à Neuilly-sur-Seine le 4 octobre 1924 avec Marguerite Emilia Marie Deslandes.","Aucune reconnaissance par un père n'est portée en marge : le père reste inconnu."],
+a:[["Voir l'acte","https://archives.paris.fr/_recherche-images/show/368293/image/245416/19/full/2080,/0/default.jpg"]]},
+{t:"Fiche matricule de Maurice Oscar",r:"Archives de Paris, recrutement de la Seine, 4ᵉ bureau, classe 1901, cote D4R1 1129, matricule 331",c:4,
+q:"Exempté : otite chronique avec perforation du tympan.",
+l:["En 1901 : chemisier, domicilié 78 rue Montmartre. Le tampon « Marchand » a été ajouté plus tard.","Signalement : sourcils blonds, front moyen, nez droit, bouche moyenne, menton rond, visage ovale. Couleur des cheveux et des yeux difficile à lire, taille non relevée.","Malgré son exemption, le conseil de révision du Calvados le reprend le 21 décembre 1914. Il est mobilisé à 36 ans dans l'artillerie.","Il sert à l'intérieur du 25 mai 1917 au 18 mai 1918, puis aux armées jusqu'au 21 février 1919. Il est démobilisé le 22 février 1919 par le 11ᵉ régiment d'artillerie.","Domiciles : Lisieux, 13 place Gambetta (14 avril 1917), puis Mézidon (1920 et 1931). Mention « 2 enfants »."],
+a:[["Voir la fiche (page 1)","https://archives.paris.fr/_recherche-images/show/2094450/image/10797663/0/full/1800,/0/default.jpg"]]},
+{t:"Mariage d'André Célestin Kambloch et d'Angélique Geneviève Petit",r:"Archives de Paris, fichier de l'état civil reconstitué, mariages, cote V3E/M 542 (vue 28/51)",c:4,
+q:"1836 — Kambloch, André Célestin — Petit, Angélique Geneviève — octobre 1836.",
+l:["La fiche confirme le mariage de ces ancêtres de la 7ᵉ génération. Elle porte le mois d'octobre 1836, la date exacte du jour étant peu lisible.","Le même fichier contient d'autres Kambloch parisiens, sans doute des parents. François Marie Nicolas épouse Louise Corvisard dit Fleury le 9 août 1837. Jeanne Adélaïde épouse Thomas Eugène Delalande le 4 juillet 1846.","Fichier des naissances : François Jules (1839), Maximilien (1841), Charles (1848), Flore Célestine (1855), Augustine Célestine (1858). Ce sont peut-être les frères et sœurs d'Alfred. L'acte d'Alfred lui-même n'a pas été reconstitué."],
+a:[["Voir la fiche","https://archives.paris.fr/_recherche-images/show/617635/image/366775/27/full/863,/0/default.jpg"]]},
+{t:"Fiche matricule de Jean Gaston Laouenan",r:"Grand Mémorial / Archives du Finistère, bureau de Brest, classe 1915, cote 1 R 1540, vue 615",c:5,
+q:"Laouenan, Jean Gaston, né le 15/06/1895 à Brest. Profession : préposé d'octroi. Sait lire et écrire.",
+l:["En 1915, avant sa carrière de sous-officier de marine, Jean Gaston était préposé d'octroi : il percevait les taxes à l'entrée de Brest.","Le scan n'est pas consultable en ce moment : les Archives du Finistère ont suspendu leur visionneuse après un changement de logiciel. La cote permet de le commander ou de le consulter sur place."],
+a:[["Fiche du Grand Mémorial","https://donnees.culture.gouv.fr/?nom=LAOUENAN&prenoms=Jean&annee_naissance_gte=1895&annee_naissance_lte=1895&op=Rechercher"]]}];
+document.getElementById('found').innerHTML=FD.map(d=>`<article class="doc" style="border-left-color:var(--b${d.c})"><h3>${d.t}</h3><p class="ref">${d.r}</p><blockquote>${d.q}</blockquote><ul>${d.l.map(x=>`<li>${x}</li>`).join('')}</ul>${d.a.map(a=>`<a class="btn" href="${a[1]}">${a[0]} →</a>`).join('')}</article>`).join('');
+document.getElementById('fix').innerHTML=["Sosa 31 et 62–63 : Lons-le-Saunier est noté « 25, Doubs ». La ville est dans le Jura (39).","Sosa 69 : « Chatillon sur Seine, 92 ». Châtillon-sur-Seine est en Côte-d'Or (21). Le code 92 désigne Châtillon (Hauts-de-Seine), voisine de Clamart où est née la mère d'Angélique : c'est probablement elle.","Sosa 184 : Armel Noël Nedelec est « inhumé le 24 septembre 1782 », avant son décès le 23 novembre 1782. Une des deux dates est fausse.","Sosa 4 et 5 : aucune date pour Maurice Noël Paul et Janine. Le fichier de l'INSEE donne sa naissance (14/05/1930, Mézidon) et son décès (03/10/2003, Paris 16ᵉ).","Sosa 10 : le décès de Jean Gaston Laouenan (10/06/1970, Brest) n'apparaît pas dans le fichier de l'INSEE, encore lacunaire en 1970. L'acte de décès à la mairie de Brest le confirmera.","Sosa 16 : l'acte de naissance de 1881 (transcrit plus haut) confirme « père non dénommé », sans reconnaissance en marge. Le père de Maurice Oscar restera sans doute inconnu.","Les fiches n'indiquent aucune source (cote d'archive). Ajouter la cote de chaque acte rendrait l'arbre vérifiable par tous."].map(x=>`<li>${x}</li>`).join('');
+
+document.getElementById('docs').innerHTML=[["Kamblock","Naissances Paris 1838 et 1861 ; mariage 1860 ; décès 1850, 1887, 1891, 1911 (la naissance de 1881 est déjà lue)","Archives de Paris. L'état civil antérieur à 1860 a brûlé en 1871 : pour 1836–1850, chercher dans l'état civil reconstitué."],["Kamblock","Naissance d'Yves Marie Keramblo'ch, Morlaix, 1790","Archives du Finistère, registres paroissiaux de Morlaix (Sainte-Melaine)."],["Deslandes","Naissances et mariages Messei, La Selle-la-Forge, Igé ; décès Mézidon 1903, Canon 1910","Archives de l'Orne et du Calvados (en ligne)."],["Laouenan","Naissances Brest 1866, 1895, 1899 ; mariages 1891, 1895, 1920 ; Crozon 1753–1857","Archives du Finistère (registres numérisés de Brest et de Crozon)."],["Laouenan","Décès d'Henry Laouenan, Dakar, 1900","Transcription de l'acte dans les registres de décès de Brest (1900–1901), à défaut aux Archives nationales d'outre-mer."],["Duboc","Mariages Petit-Quevilly 1886, Lisieux 1917, Déville 1843 et 1864 ; fiche matricule de Maurice Duboc (Rouen, classe 1909)","Archives de Seine-Maritime (registres matricules non indexés par nom : à parcourir via les tables alphabétiques du bureau de Rouen) et du Calvados."],["Perruche","Naissance de René Paul, Charenton 1904 ; mariage 1926","Archives du Val-de-Marne."],["Toutes","Fiches matricules militaires (hommes nés entre 1847 et 1901 environ)","Archives départementales du lieu de recensement : signalement physique, adresses, campagnes."]].map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+
+document.getElementById('src').innerHTML=[["Arbre d'Éric Kamblock (ekamblock), ascendance de Paul, 8 générations","https://gw.geneanet.org/ekamblock?lang=fr&m=A&n=kamblock&p=paul+antoine+julien&t=G&v=8"],["Arbre de Patrick Bonnet (pbonnet6)","https://gw.geneanet.org/pbonnet6?lang=fr&n=kamblock&oc=0&p=maurice+oscar"],["Arbre d'Anthony Perrot-Howarth (aph66)","https://gw.geneanet.org/aph66?lang=fr&n=kamblock&oc=0&p=maurice+oscar"],["Fichier des personnes décédées (INSEE) via matchID","https://deces.matchid.io/"],["Archives du Calvados (notaires de Mézidon, cote 8E/30149)","https://archives.calvados.fr/"]].map(x=>`<li><a href="${x[1]}">${x[0]}</a></li>`).join('');
+}
+</script>
+</body>
+</html>
